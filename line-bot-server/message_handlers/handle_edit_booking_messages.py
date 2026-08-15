@@ -83,6 +83,7 @@ def handle_edit_booking_messages(user_message: str, session: dict, booking_dao: 
       reply_messages.append(TextSendMessage(text="已取消"))
     else:
       quick_reply_buttons = [
+        generate_go_to_previous_step_button(),
         QuickReplyButton(action=MessageAction(
           label='不要儲存',
           text=line_config.USER_COMMAND_CANCEL_CURRENT_FLOW)
@@ -91,7 +92,6 @@ def handle_edit_booking_messages(user_message: str, session: dict, booking_dao: 
           label='儲存變更',
           text=line_config.USER_COMMAND_CONFIRM)
         ),
-        generate_go_to_previous_step_button(),
       ]
       reply_messages.append(TextSendMessage(text=f"是否儲存變更？\n{booking_changes_summary}", quick_reply=QuickReply(items=quick_reply_buttons)))
       session['step'] = line_config.USER_FLOW_STEP_EDIT_BOOKING__CONFIRM
@@ -437,6 +437,7 @@ def handle_edit_booking_messages(user_message: str, session: dict, booking_dao: 
       session['step'] = line_config.USER_FLOW_STEP_EDIT_BOOKING__SELECT_ATTRIBUTE
     elif user_message != line_config.USER_COMMAND_CONFIRM:
       quick_reply_buttons = [
+        generate_go_to_previous_step_button(),
         QuickReplyButton(action=MessageAction(
           label='不要儲存',
           text=line_config.USER_COMMAND_CANCEL_CURRENT_FLOW)
@@ -445,7 +446,6 @@ def handle_edit_booking_messages(user_message: str, session: dict, booking_dao: 
           label='儲存變更',
           text=line_config.USER_COMMAND_CONFIRM)
         ),
-        generate_go_to_previous_step_button(),
       ]
       reply_messages.append(TextSendMessage(text=f"是否儲存變更？\n{format_booking_changes(session['data'])}", quick_reply=QuickReply(items=quick_reply_buttons)))
     else:
