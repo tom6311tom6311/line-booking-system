@@ -26,6 +26,15 @@ class TaiwanHolidayUtilsTest(unittest.TestCase):
   def test_holiday_observed_monday_is_not_a_workday(self):
     self.assertFalse(is_taiwan_workday(date(2026, 4, 6)))
 
+  def test_2027_official_holiday_is_not_a_workday(self):
+    self.assertFalse(is_taiwan_workday(date(2027, 2, 9)))
+
+  def test_2027_national_day_period_includes_adjoining_weekend(self):
+    self.assertFalse(is_taiwan_workday(date(2027, 10, 9)))
+
+  def test_2027_restoration_day_period_includes_adjoining_weekend(self):
+    self.assertFalse(is_taiwan_workday(date(2027, 10, 23)))
+
 
 if __name__ == '__main__':
   unittest.main()
